@@ -1,6 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
+import './motion.css';
 
 import { Provider } from './components/setup/provider';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
