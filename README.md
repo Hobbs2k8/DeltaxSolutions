@@ -1,3 +1,26 @@
+# Deltax Solutions website
+
+This branch contains a responsive Deltax Solutions marketing site, built with React and Vite using the React Bits repository as its starting point.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Use `npm run lint` and `npm run build` before deployment.
+
+## Content and configuration
+
+- Core page content and navigation live in `src/App.jsx`.
+- The visual system and responsive layout live in `src/styles.css`.
+- Metadata is configured in `index.html`.
+
+The contact form is a front-end interaction placeholder. Connect it to a form provider or API endpoint before production.
+
+---
+
 <div align="center">
 	<br>
 	<br>

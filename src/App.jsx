@@ -1,64 +1,20 @@
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import { NuqsAdapter } from 'nuqs/adapters/react-router/v6';
-import Providers from './components/layout/Providers';
-import { useEffect } from 'react';
-import { ActiveRouteProvider } from './components/context/ActiveRouteContext/ActiveRouteContext';
-import { forceChakraDarkTheme } from './utils/utils';
+import { ArrowUpRight, Bot, Database, Menu, Network, ShieldCheck, X } from 'lucide-react';
+import { useState } from 'react';
 
-import AnnouncementModal from './components/common/AnnouncementModal/AnnouncementModal';
-import SidebarLayout from './components/layout/SidebarLayout';
-import LandingPage from './pages/LandingPage';
-import CategoryPage from './pages/CategoryPage';
-import ShowcasePage from './pages/ShowcasePage';
-import FavoritesPage from './pages/FavoritesPage';
-import SponsorsPage from './pages/SponsorsPage';
-import ToolsPage from './pages/ToolsPage';
-
-function AppContent() {
-  return (
-    <>
-      <Providers>
-        <Routes>
-          <Route exact path="/" element={<LandingPage />} />
-          <Route exact path="/showcase" element={<ShowcasePage />} />
-          <Route exact path="/sponsors" element={<SponsorsPage />} />
-          <Route path="/tools/:toolId?" element={<ToolsPage />} />
-          <Route
-            path="/:category/:subcategory"
-            element={
-              <SidebarLayout>
-                <CategoryPage />
-              </SidebarLayout>
-            }
-          />
-
-          <Route
-            path="/favorites"
-            element={
-              <SidebarLayout>
-                <FavoritesPage />
-              </SidebarLayout>
-            }
-          />
-        </Routes>
-      </Providers>
-    </>
-  );
-}
+const services = [['Systems integration','Connect your CRM, finance stack, operational tools, and data sources into dependable flows.',Network],['AI workflow automation','Put AI to useful work: classify, extract, draft, and route—while people stay in control.',Bot],['Data & reporting','Turn scattered information into clear, current operational visibility.',Database],['Operational roadmaps','Map the friction, prioritize what matters, and build in focused increments.',ShieldCheck]];
+const useCases = ['Private wealth operations','Lead-to-CRM workflows','Reporting & data consolidation','Document intake & extraction','Customer-support automation'];
 
 export default function App() {
-  useEffect(() => {
-    forceChakraDarkTheme();
-  }, []);
-
-  return (
-    <Router>
-      <NuqsAdapter>
-        <ActiveRouteProvider>
-          <AppContent />
-          <AnnouncementModal />
-        </ActiveRouteProvider>
-      </NuqsAdapter>
-    </Router>
-  );
+  const [open,setOpen]=useState(false); const [sent,setSent]=useState(false);
+  return <main>
+    <header className="nav shell"><a className="brand" href="#top"><b>D</b> DELTAX</a><button className="menu" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X/>:<Menu/>}</button><nav className={open?'open':''}><a href="#services">Services</a><a href="#use-cases">Use cases</a><a href="#about">About</a><a className="nav-button" href="#contact">Start a conversation <ArrowUpRight size={15}/></a></nav></header>
+    <section id="top" className="hero shell"><p className="kicker">● Integration, automation, and AI systems</p><h1>Make your systems<br/><em>work together.</em></h1><p className="intro">Deltax designs and delivers integrations and AI workflows that turn fragmented operations into a connected, scalable system.</p><div className="actions"><a className="button" href="#contact">Book a discovery call <ArrowUpRight size={18}/></a><a className="link" href="#services">Explore capabilities →</a></div><div className="orb"><i>CRM</i><i>DATA</i><i>OPS</i><strong>D<small>DELTAX</small></strong></div><div className="proof">Built from real operational integration work. Designed for teams ready to move beyond busywork.</div></section>
+    <section className="opportunity"><div className="shell two"><p className="kicker">The opportunity</p><div><h2>Good teams lose momentum in the gaps between their tools.</h2><p>When information is scattered, routine tasks multiply and decisions slow down. Deltax closes those gaps—deliberately, securely, and with outcomes in view.</p><div className="chips"><span>Disconnected systems</span><span>Repeated manual work</span><span>Data no one can use</span></div></div></div></section>
+    <section id="services" className="shell section"><div className="heading"><div><p className="kicker">What we build</p><h2>Practical systems<br/>for better work.</h2></div><p>We meet your current stack where it is, then make it more useful—without overcomplicating what already works.</p></div><div className="cards">{services.map(([title,text,Icon],i)=><article key={title}><small>0{i+1}</small><Icon/><h3>{title}</h3><p>{text}</p><a href="#contact">Talk to us <ArrowUpRight size={16}/></a></article>)}</div></section>
+    <section id="use-cases" className="cases"><div className="shell"><p className="kicker">Where it matters</p><div className="heading"><h2>Less friction.<br/><em>More forward motion.</em></h2><p>Start with the workflows that consume your team’s attention. Build from there.</p></div><div className="case-list">{useCases.map((x,i)=><div key={x}><span>0{i+1}</span><h3>{x}</h3><p>{['Reduce handoffs between custodians, CRMs, documents, and service teams.','Capture inquiries, enrich records, and create thoughtful follow-up.','Create reports that are current, clear, and actually useful.','Extract important details and route them to the right process.','Give teams faster context and smarter first responses.'][i]}</p></div>)}</div></div></section>
+    <section id="about" className="shell section"><div className="story"><div><p className="kicker">Why Deltax</p><h2>We care about<br/>the <em>unseen work.</em></h2></div><div><p>Our perspective comes from doing the work inside complex operations. Through similar work at Carpion, we saw first-hand how much potential gets trapped between systems—particularly in private wealth management.</p><p>That insight shaped Deltax: a partner focused on useful, well-integrated systems rather than technology for technology’s sake.</p></div></div></section>
+    <section className="process"><div className="shell"><p className="kicker">How we work</p><h2>Clear from first conversation to launch.</h2><ol>{[['Listen','Understand the people, systems, and friction points.'],['Map','Prioritize workflows where connection matters most.'],['Build','Deliver reliable, well-documented solutions.'],['Evolve','Measure, refine, and identify what is next.']].map(([t,p],i)=><li key={t}><span>0{i+1}</span><h3>{t}</h3><p>{p}</p></li>)}</ol></div></section>
+    <section id="contact" className="shell contact"><div><p className="kicker">Start with a conversation</p><h2>What would work<br/><em>better if it flowed?</em></h2><p>Tell us where your operation gets stuck. We’ll help you find a practical next step.</p><a className="link" href="mailto:hello@deltax.solutions">hello@deltax.solutions <ArrowUpRight size={17}/></a></div><form onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Name<input required placeholder="Your name"/></label><label>Work email<input type="email" required placeholder="you@company.com"/></label><label>What are you looking to improve?<textarea required rows="4" placeholder="Tell us about the workflow or systems in question."/></label><button className="button">{sent?'Message received':'Send inquiry'} <ArrowUpRight size={18}/></button>{sent&&<p className="success">Thanks—we’ll be in touch shortly.</p>}</form></section>
+    <footer className="shell"><a className="brand" href="#top"><b>D</b> DELTAX</a><span>Connected systems. Clearer work.</span><span>© {new Date().getFullYear()} Deltax Solutions</span></footer>
+  </main>
 }
